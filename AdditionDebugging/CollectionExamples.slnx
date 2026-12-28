@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AdditionDebugging/AdditionDebugging.csproj" />
+  <Project Path="CollectionExamples/StronglyTypedCollectionExample.csproj" />
+  <Project Path="ConsoleApp1/ArrayExamples.csproj" />
+  <Project Path="ProblemStatement/ProblemStatement.csproj" />
+</Solution>

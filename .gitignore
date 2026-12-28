@@ -1,0 +1,15 @@
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/publish/
+**/node_modules/
+*.user
+*.suo
+*.cache
+*.log
+.env
+**/appsettings.Development.json
+/Infoway.ShoeWorld/Infoway.ShoeWorld/Infoway.ShoeWorld.UI1/wwwroot/Infoway.ShoeWorld/

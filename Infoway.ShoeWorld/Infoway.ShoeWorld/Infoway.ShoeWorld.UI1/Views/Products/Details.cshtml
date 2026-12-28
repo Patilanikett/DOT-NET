@@ -1,0 +1,95 @@
+﻿@model Product
+
+@{
+    ViewData["Title"] = Model != null ? $"Details Of - {Model.ProductName}" : "Product Details";
+}
+
+<div class="container py-5">
+    @if (Model != null)
+    {
+        var discountedPrice = Model.UnitPrice - ((Model.UnitPrice * Model.Discount) / 100);
+
+        <!-- Back Navigation -->
+        <div class="mb-4">
+            <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                &larr; Back to Products
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="row g-0">
+                <!-- Left Column: Product Image / Visual -->
+                <div class="col-md-6 bg-light d-flex align-items-center justify-content-center p-5" style="min-height: 380px;">
+                    @* Replace placeholder with <img src="@Model.ImageUrl" class="img-fluid rounded-3" alt="@Model.ProductName" /> when image property is ready *@
+                    <div class="text-center">
+                        <img src=@Url.Content(Model.Picture) class="card-img-top" alt=@Model.ProductName>
+                    </div>
+                </div>
+
+                <!-- Right Column: Product Info & Actions -->
+                <div class="col-md-6">
+                    <div class="card-body p-4 p-lg-5 d-flex flex-column h-100 justify-content-between">
+                        <div>
+                            @if (ViewData["PageTitle"] != null)
+                            {
+                                <span class="text-uppercase text-muted small fw-semibold tracking-wide">
+                                    @ViewData["PageTitle"]
+                                </span>
+                            }
+
+                            <h1 class="fw-bold mt-1 mb-3">@Model.ProductName</h1>
+
+                            <!-- Price & Discount Display -->
+                            <div class="d-flex align-items-baseline gap-3 mb-3">
+                                <span class="fs-2 fw-bold text-dark">
+                                    ₹@discountedPrice.ToString("N2")
+                                </span>
+
+                                @if (Model.Discount > 0)
+                                {
+                                    <span class="text-muted text-decoration-line-through fs-5">
+                                        ₹@Model.UnitPrice.ToString("N2")
+                                    </span>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                                        @Model.Discount% OFF
+                                    </span>
+                                }
+                            </div>
+
+                            <hr class="my-4" />
+
+                            <!-- Product Highlights / Description Placeholder -->
+                            <ul class="list-unstyled text-muted small mb-4">
+                                <li class="mb-2">✔ Free standard delivery</li>
+                                <li class="mb-2">✔ 7-day easy size exchange</li>
+                                <li>✔ 100% authentic footwear</li>
+                            </ul>
+                        </div>
+
+                        <!-- Add to Cart Action -->
+                        <div class="d-grid gap-2 d-sm-flex mt-3">
+                            <a asp-controller="Carts"
+                               asp-action="AddToCart"
+                               asp-route-productId="@Model.ProductId"
+                               class="btn btn-dark btn-lg px-5 fw-semibold flex-grow-1">
+                                Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm rounded-3 text-center py-5">
+            <div class="card-body">
+                <h3 class="fw-bold">Product Not Found</h3>
+                <p class="text-muted mb-4">The shoe you are looking for is unavailable or has been removed.</p>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-dark px-4">
+                    Browse All Shoes
+                </a>
+            </div>
+        </div>
+    }
+</div>

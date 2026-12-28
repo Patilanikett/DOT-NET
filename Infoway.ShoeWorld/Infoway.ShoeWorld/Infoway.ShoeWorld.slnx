@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Infoway,ShoeWorld.Repository1/Infoway,ShoeWorld.Repository.csproj" Id="953b42a2-9554-4298-ae0e-8657d1186de3" />
+  <Project Path="Infoway.ShoeWorld.Dal/Infoway.ShoeWorld.Dal.csproj" />
+  <Project Path="Infoway.ShoeWorld.Models/Infoway.ShoeWorld.Models.csproj" />
+  <Project Path="Infoway.ShoeWorld.UI1/Infoway.ShoeWorld.UI.csproj" Id="2179c346-535b-4cb3-aa38-7a84eab770e3" />
+</Solution>

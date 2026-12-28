@@ -1,0 +1,105 @@
+﻿@model List<YourCartVM>
+@{
+    ViewData["Title"] = "Order Invoice";
+    decimal subtotal = 0;
+    decimal totalDiscount = 0;
+}
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 850px;">
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-start border-bottom pb-4 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Infoway ShoeWorld</h2>
+                    <p class="text-muted small mb-0">Tax Invoice / Order Receipt</p>
+                </div>
+                <div class="text-end">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 mb-2">
+                        PAID
+                    </span>
+                    <div class="small text-muted">
+                        <strong>Invoice #:</strong> @(ViewBag.InvoiceNumber ?? "INV-1001")
+                    </div>
+                    <div class="small text-muted">
+                        <strong>Date:</strong> @(ViewBag.InvoiceDate ?? DateTime.Now.ToString("dd MMM yyyy"))
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="table-responsive mb-4">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Product</th>
+                            <th class="text-end">Unit Price</th>
+                            <th class="text-end">Discount</th>
+                            <th class="text-end">Final Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var item = Model[i];
+                            var discountAmount = (item.UnitPrice * item.Discount) / 100;
+                            var finalPrice = item.UnitPrice - discountAmount;
+
+                            subtotal += item.UnitPrice;
+                            totalDiscount += discountAmount;
+
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td class="fw-semibold">@item.ProductName</td>
+                                <td class="text-end">₹@item.UnitPrice.ToString("N2")</td>
+                                <td class="text-end text-success">
+                                    @(item.Discount > 0 ? $"-₹{discountAmount:N2} ({item.Discount}%)" : "—")
+                                </td>
+                                <td class="text-end fw-bold">₹@finalPrice.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Totals -->
+            @{
+                var grandTotal = subtotal - totalDiscount;
+            }
+            <div class="row justify-content-end">
+                <div class="col-md-5">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span>₹@subtotal.ToString("N2")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                        <span>Total Savings</span>
+                        <span>-₹@totalDiscount.ToString("N2")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Delivery</span>
+                        <span class="text-success fw-semibold">FREE</span>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between fs-5 fw-bold">
+                        <span>Grand Total</span>
+                        <span>₹@grandTotal.ToString("N2")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Actions (hidden when printing) -->
+            <div class="d-flex justify-content-between align-items-center mt-5 pt-3 border-top d-print-none">
+                <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">
+                    &larr; Continue Shopping
+                </a>
+                <button onclick="window.print()" class="btn btn-dark px-4">
+                    🖨 Print / Save PDF
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

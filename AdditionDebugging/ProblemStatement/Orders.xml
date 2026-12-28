@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<Orders>
+	<Order OrderId="26782" Quantity="10" OrderDate="12-12-2026" CustomerId="1002"/>
+	<Order OrderId="26783" Quantity="30" OrderDate="12-12-2026" CustomerId="1002"/>
+	<Order OrderId="26784" Quantity="14" OrderDate="12-12-2026" CustomerId="1004"/>
+	<Order OrderId="26785" Quantity="12" OrderDate="12-12-2026" CustomerId="1004"/>
+	<Order OrderId="26786" Quantity="15" OrderDate="12-12-2026" CustomerId="1005"/>
+</Orders>

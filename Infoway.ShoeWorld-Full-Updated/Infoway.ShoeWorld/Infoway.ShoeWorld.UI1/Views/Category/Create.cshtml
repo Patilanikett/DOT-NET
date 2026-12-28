@@ -1,0 +1,3 @@
+@model Category
+@{ViewData["Title"]="Category";}
+<div class="container section"><h1 class="fw-bold">@ViewData["Title"]</h1><form method="post" class="mt-4"><div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="mb-3"><label asp-for="CategoryName"></label><input asp-for="CategoryName" class="form-control"/><span asp-validation-for="CategoryName" class="text-danger"></span></div><div class="mb-3"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control"></textarea></div><button class="btn btn-dark">Save</button> <a asp-action="Index" class="btn btn-outline-dark">Cancel</a></form></div>
